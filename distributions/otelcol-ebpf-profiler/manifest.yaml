@@ -10,7 +10,7 @@ extensions:
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/extension/opampextension v0.166.0
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/extension/healthcheckextension v0.166.0
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/extension/pprofextension v0.166.0
-  - gomod: go.opentelemetry.io/ebpf-profiler v0.0.202645
+  - gomod: go.opentelemetry.io/ebpf-profiler v0.0.202649
     import: go.opentelemetry.io/ebpf-profiler/probes/offcpu
 
 exporters:
@@ -31,7 +31,7 @@ processors:
 
 receivers:
   - gomod: go.opentelemetry.io/collector/receiver/nopreceiver v0.166.0
-  - gomod: go.opentelemetry.io/ebpf-profiler v0.0.202645
+  - gomod: go.opentelemetry.io/ebpf-profiler v0.0.202649
     import: go.opentelemetry.io/ebpf-profiler/collector
 
 providers:
