@@ -81,7 +81,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Antoine Toulme](https://github.com/atoulme), Splunk
 - [Bogdan Drutu](https://github.com/bogdandrutu), Snowflake
 - [Damien Mathieu](https://github.com/dmathieu), Elastic
-- [Dmitrii Anoshin](https://github.com/dmitryax), Splunk
+- [Dmitry Anoshin](https://github.com/dmitryax), ResolveAI
 - [Evan Bradley](https://github.com/evan-bradley), Dynatrace
 - [Moritz Wiesinger](https://github.com/mowies), Dynatrace
 - [Pablo Baeyens](https://github.com/mx-psi), DataDog
