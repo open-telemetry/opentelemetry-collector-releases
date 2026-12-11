@@ -4,6 +4,23 @@
 
 <!-- next version -->
 
+## v0.167.0
+
+### 🛑 Breaking changes 🛑
+
+- `otelcol`: Remove the attributes processor, resource processor and span processor from the core distribution. (#1784)
+  These components have been superseded by the transform processor. Use it instead.
+  These components remain available in the contrib distribution and for custom distributions.
+  
+- `otelcol`: Remove the Jaeger receiver, Zipkin receiver and Zipkin exporter from the core distribution. (#1683)
+  These components remain available in the contrib distribution and for custom distributions.
+  
+
+### 💡 Enhancements 💡
+
+- `all`: Reduce the size of the generated schemas by minifying and removing duplication. (#1774)
+- `otelcol-contrib`: Upgrade go.opentelemetry.io/obi to v1.0.1 (#1790)
+
 ## v0.166.0
 
 ### 💡 Enhancements 💡
