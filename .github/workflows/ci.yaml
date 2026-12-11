@@ -44,6 +44,8 @@ jobs:
       - name: Fetch OBI source
         if: matrix.distro == 'otelcol-contrib'
         uses: $/.github/actions/fetch-obi
+        with:
+          obi-version: v1.0.1
 
       - name: Tidy go.mod files
         run: go mod tidy

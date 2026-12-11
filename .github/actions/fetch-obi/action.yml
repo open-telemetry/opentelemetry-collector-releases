@@ -8,16 +8,14 @@ description: |
 
   No BPF toolchain (Docker, clang, bpf2go) is required.
 
-  The version is the go.opentelemetry.io/obi version required by the OBI
-  receiver listed in distributions/otelcol-contrib/manifest.yaml, unless
+  The version is read from distributions/otelcol-contrib/manifest.yaml unless
   obi-version is explicitly provided.
 
 inputs:
   obi-version:
     description: |
       OBI version to fetch (vX.Y.Z). When empty (default), the version is
-      the go.opentelemetry.io/obi version required by the OBI receiver in
-      distributions/otelcol-contrib/manifest.yaml.
+      resolved from distributions/otelcol-contrib/manifest.yaml.
     required: false
     default: ""
 
@@ -30,17 +28,7 @@ runs:
       run: | # zizmor: ignore[github-env] VERSION is restricted to vX.Y.Z before export
         VERSION="${INPUTS_OBI_VERSION}"
         if [[ -z "${VERSION}" ]]; then
-          RECEIVER_VERSION=$(awk '/- gomod: go\.opentelemetry\.io\/obi\/collector / {print $NF; exit}' distributions/otelcol-contrib/manifest.yaml)
-          if [[ ! "${RECEIVER_VERSION}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "ERROR: invalid OBI receiver version in manifest.yaml: ${RECEIVER_VERSION}" >&2
-            exit 1
-          fi
-          # The receiver module is versioned separately from OBI, and the source
-          # archive is published under OBI's version, so use the
-          # go.opentelemetry.io/obi version the receiver requires.
-          VERSION=$(curl --fail --show-error --location --silent --retry 3 --retry-delay 1 \
-            "https://proxy.golang.org/go.opentelemetry.io/obi/collector/@v/${RECEIVER_VERSION}.mod" \
-            | awk '$1 == "go.opentelemetry.io/obi" {print $2; exit} $1 == "require" && $2 == "go.opentelemetry.io/obi" {print $3; exit}') || true
+          VERSION=$(awk '/- gomod: go\.opentelemetry\.io\/obi\/collector / {print $NF; exit}' distributions/otelcol-contrib/manifest.yaml)
         fi
         if [[ -z "${VERSION}" ]]; then
           echo "ERROR: failed to resolve OBI version from manifest.yaml" >&2

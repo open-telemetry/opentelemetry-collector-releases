@@ -9,8 +9,7 @@
 #
 # No BPF toolchain (Docker, clang, bpf2go) is required.
 #
-# The version is the go.opentelemetry.io/obi version required by the OBI
-# receiver listed in distributions/otelcol-contrib/manifest.yaml, unless
+# The version is read from distributions/otelcol-contrib/manifest.yaml unless
 # OBI_VERSION is already set in the environment (e.g. by the CI composite action).
 
 set -euo pipefail
@@ -34,24 +33,9 @@ if [[ ! -f "${MANIFEST}" ]]; then
   exit 1
 fi
 
-if [[ -z "${OBI_VERSION:-}" ]]; then
-  OBI_RECEIVER_VERSION="$(
-    awk '/- gomod: go\.opentelemetry\.io\/obi\/collector / {print $NF; exit}' "${MANIFEST}"
-  )"
-  if [[ -z "${OBI_RECEIVER_VERSION}" ]]; then
-    echo "ERROR: failed to resolve the OBI receiver version from ${MANIFEST}" >&2
-    exit 1
-  fi
-
-  # The receiver module (go.opentelemetry.io/obi/collector) is versioned
-  # separately from OBI, and the source archive is published under OBI's
-  # version, so use the go.opentelemetry.io/obi version the receiver requires.
-  OBI_VERSION="$(
-    curl --fail --show-error --location --silent --retry 3 --retry-delay 1 \
-      "https://proxy.golang.org/go.opentelemetry.io/obi/collector/@v/${OBI_RECEIVER_VERSION}.mod" \
-      | awk '$1 == "go.opentelemetry.io/obi" {print $2; exit} $1 == "require" && $2 == "go.opentelemetry.io/obi" {print $3; exit}'
-  )" || true
-fi
+# OBI v1.0.1 is the source for go.opentelemetry.io/obi/collector v0.15.3 in the
+# manifest. The receiver is versioned separately from OBI, so keep them in sync.
+OBI_VERSION="${OBI_VERSION:-v1.0.1}"
 
 if [[ -z "${OBI_VERSION}" ]]; then
   echo "ERROR: failed to resolve OBI version from ${MANIFEST}" >&2
