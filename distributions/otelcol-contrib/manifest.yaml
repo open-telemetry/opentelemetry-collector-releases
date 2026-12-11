@@ -142,7 +142,7 @@ receivers:
   - gomod: go.opentelemetry.io/collector/receiver/nopreceiver v0.167.0
   - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v1.73.0
   # OBI (eBPF Instrumentation)
-  - gomod: go.opentelemetry.io/obi/collector v0.15.2
+  - gomod: go.opentelemetry.io/obi/collector v0.15.3
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/activedirectorydsreceiver v0.167.0
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/aerospikereceiver v0.167.0
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/apachereceiver v0.167.0
