@@ -1,6 +1,6 @@
 # escape=`
 ARG WIN_VERSION=2019
-ARG WIN_VERSION_SHA=sha256:a0d53c656749f02ad8490478f18f51e99b4a3fba23b1dd198083e94ed1620ab9
+ARG WIN_VERSION_SHA=sha256:532df2103034c6a66b9356ea3586b7f4147f7020ac4668a0d7cf1ddd0915556e
 FROM mcr.microsoft.com/windows/nanoserver:ltsc${WIN_VERSION}@${WIN_VERSION_SHA}
 
 COPY otelcol-k8s.exe ./otelcol-k8s.exe
