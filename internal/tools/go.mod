@@ -2,7 +2,7 @@ module go.opentelemetry.io/collector/internal/tools
 
 go 1.26.0
 
-require go.opentelemetry.io/build-tools/chloggen v0.31.0
+require go.opentelemetry.io/build-tools/chloggen v0.32.0
 
 require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
