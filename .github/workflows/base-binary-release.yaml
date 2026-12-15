@@ -29,7 +29,7 @@ on:
 
 env:
   # renovate: datasource=github-releases packageName=goreleaser/goreleaser-pro
-  GORELEASER_PRO_VERSION: v2.20.5
+  GORELEASER_PRO_VERSION: v2.20.6
 
 permissions:
   contents: read

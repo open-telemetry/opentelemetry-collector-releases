@@ -8,5 +8,7 @@ github.com/goreleaser/goreleaser-pro/v2 v2.20.3 h1:AIJwt0Lo+1pcF6Spoyvcemx2122/R
 github.com/goreleaser/goreleaser-pro/v2 v2.20.3/go.mod h1:GA7Uzk7qKA3efeDmgfWwcMTrDJe+V7D6H5RMqXlFvuc=
 github.com/goreleaser/goreleaser-pro/v2 v2.20.5 h1:pb6ahhzSCJGXwUC+eXFXXG3V++YVscs27zrIVVmXjxM=
 github.com/goreleaser/goreleaser-pro/v2 v2.20.5/go.mod h1:GA7Uzk7qKA3efeDmgfWwcMTrDJe+V7D6H5RMqXlFvuc=
+github.com/goreleaser/goreleaser-pro/v2 v2.20.6 h1:trMXC2b595PXDylFIcUhDn6DvDciJdshlVV8LFkyQrk=
+github.com/goreleaser/goreleaser-pro/v2 v2.20.6/go.mod h1:GA7Uzk7qKA3efeDmgfWwcMTrDJe+V7D6H5RMqXlFvuc=
 go.yaml.in/yaml/v4 v4.0.0 h1:/LG1pNO84Z4l603j/xMn69CcS5OYhMQ/f7l2LoQUGuw=
 go.yaml.in/yaml/v4 v4.0.0/go.mod h1:aZqd9kCMsGL7AuUv/m/PvWLdg5sjJsZ4oHDEnfPPfY0=
